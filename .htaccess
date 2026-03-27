@@ -1,0 +1,46 @@
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpg "access 1 year"
+    ExpiresByType image/jpeg "access 1 year"
+    ExpiresByType image/png "access 1 year"
+    ExpiresByType image/webp "access 1 year"
+    ExpiresByType image/gif "access 1 year"
+     ExpiresByType image/avif "access 1 year"
+
+    # CSS & JS
+    ExpiresByType text/css "access 1 year"
+    ExpiresByType application/javascript "access 1 year"
+
+    # Fonts
+    ExpiresByType font/woff2 "access 1 year"
+    ExpiresByType font/woff "access 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|png|jpg|jpeg|webp|gif|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    ExpiresByType image/avif "access 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(avif)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
